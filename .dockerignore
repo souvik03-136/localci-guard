@@ -1,0 +1,11 @@
+node_modules
+out
+dist
+*.vsix
+.vscode-test
+.git
+.github
+coverage
+*.md
+!README.md
+!CHANGELOG.md

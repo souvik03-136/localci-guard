@@ -1,0 +1,48 @@
+name: PR Validation
+
+on:
+  pull_request:
+    branches: [main, develop]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate PR
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.draft == false
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type-check
+        run: npx tsc --noEmit
+
+      - name: Build
+        run: npm run compile
+
+      - name: Test
+        run: npm test
+        env:
+          CI: true
+
+      - name: Package check (dry run)
+        run: |
+          npm install -g @vscode/vsce
+          vsce package --no-dependencies --out /tmp/localci-guard-pr.vsix
+          echo "✅ VSIX packages cleanly"
+          ls -lah /tmp/localci-guard-pr.vsix

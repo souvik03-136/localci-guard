@@ -1,0 +1,206 @@
+{
+  "name": "localci-guard",
+  "displayName": "LocalCI Guard",
+  "description": "Run GitHub Actions CI/CD checks locally before pushing to GitHub",
+  "version": "1.0.0",
+  "publisher": "localci-guard",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Testing",
+    "Linters"
+  ],
+  "keywords": [
+    "ci",
+    "cd",
+    "github actions",
+    "act",
+    "pre-push",
+    "git hooks",
+    "local ci"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "localci.runCI",
+        "title": "Run Local CI",
+        "category": "LocalCI Guard",
+        "icon": "$(play)"
+      },
+      {
+        "command": "localci.runWorkflow",
+        "title": "Run Workflow",
+        "category": "LocalCI Guard",
+        "icon": "$(run-all)"
+      },
+      {
+        "command": "localci.installHooks",
+        "title": "Install Git Hooks",
+        "category": "LocalCI Guard",
+        "icon": "$(git-commit)"
+      },
+      {
+        "command": "localci.openLogs",
+        "title": "Open CI Logs",
+        "category": "LocalCI Guard",
+        "icon": "$(output)"
+      },
+      {
+        "command": "localci.stopCI",
+        "title": "Stop Running CI",
+        "category": "LocalCI Guard",
+        "icon": "$(stop)"
+      },
+      {
+        "command": "localci.refreshWorkflows",
+        "title": "Refresh Workflows",
+        "category": "LocalCI Guard",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "localci.runJob",
+        "title": "Run Job",
+        "category": "LocalCI Guard",
+        "icon": "$(play)"
+      },
+      {
+        "command": "localci.checkDependencies",
+        "title": "Check Dependencies (Docker & act)",
+        "category": "LocalCI Guard",
+        "icon": "$(checklist)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "localci-sidebar",
+          "title": "LocalCI Guard",
+          "icon": "media/sidebar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "localci-sidebar": [
+        {
+          "id": "localciWorkflows",
+          "name": "Workflows",
+          "icon": "media/sidebar-icon.svg",
+          "contextualTitle": "LocalCI Guard"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "localci.refreshWorkflows",
+          "when": "view == localciWorkflows",
+          "group": "navigation"
+        },
+        {
+          "command": "localci.runCI",
+          "when": "view == localciWorkflows",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "localci.runWorkflow",
+          "when": "viewItem == workflow",
+          "group": "inline"
+        },
+        {
+          "command": "localci.runJob",
+          "when": "viewItem == job",
+          "group": "inline"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "LocalCI Guard",
+      "properties": {
+        "localci.autoRunOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically run CI checks when workflow files are saved"
+        },
+        "localci.runOnPush": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run CI checks before git push (requires git hooks)"
+        },
+        "localci.enablePreCommit": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable pre-commit quality checks"
+        },
+        "localci.defaultEvent": {
+          "type": "string",
+          "default": "push",
+          "enum": ["push", "pull_request", "workflow_dispatch"],
+          "description": "Default GitHub Actions event to simulate"
+        },
+        "localci.actPath": {
+          "type": "string",
+          "default": "act",
+          "description": "Path to the 'act' binary"
+        },
+        "localci.dockerPath": {
+          "type": "string",
+          "default": "docker",
+          "description": "Path to the Docker binary"
+        },
+        "localci.timeout": {
+          "type": "number",
+          "default": 300,
+          "description": "Timeout in seconds for CI runs"
+        },
+        "localci.verbose": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable verbose logging"
+        }
+      }
+    },
+    "languages": [
+      {
+        "id": "yaml",
+        "extensions": [".yml", ".yaml"]
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "lint:fix": "eslint src --ext ts --fix",
+    "typecheck": "tsc --noEmit",
+    "package": "vsce package --no-dependencies",
+    "test": "node ./out/test/runTest.js",
+    "test:watch": "mocha --watch --require ts-node/register 'src/test/**/*.test.ts'"
+  },
+  "devDependencies": {
+    "@types/glob": "^8.1.0",
+    "@types/js-yaml": "^4.0.9",
+    "@types/mocha": "^10.0.6",
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "@vscode/vsce": "^2.22.0",
+    "eslint": "^8.0.0",
+    "glob": "^10.3.0",
+    "mocha": "^10.2.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  }
+}

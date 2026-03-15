@@ -63,7 +63,7 @@ RUN vsce package --no-dependencies --out localci-guard.vsix
 RUN ls -lah localci-guard.vsix && vsce ls --no-dependencies 2>/dev/null | head -30
 
 # ---- Final artifact image ----
-FROM alpine:3.19 AS artifact
+FROM alpine:3.23 AS artifact
 WORKDIR /artifacts
 COPY --from=packager /app/localci-guard.vsix ./
 COPY --from=packager /app/out/ ./out/

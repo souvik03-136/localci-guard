@@ -101,7 +101,7 @@ jobs:
         run: npm ci
 
       - name: Download build
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: compiled-extension
           path: out/
@@ -193,7 +193,7 @@ jobs:
           echo "📦 Version: $VERSION"
 
       - name: Download build
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: compiled-extension
           path: out/
@@ -243,7 +243,7 @@ jobs:
           fetch-depth: 0
 
       - name: Download VSIX
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: vsix-package
           path: dist/
@@ -306,7 +306,7 @@ jobs:
         run: npm ci
 
       - name: Download VSIX
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: vsix-package
           path: dist/

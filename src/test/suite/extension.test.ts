@@ -37,7 +37,7 @@ describe('sanitizeArg', () => {
   before(() => {
     try {
       // eslint-disable-next-line @typescript-eslint/no-var-requires
-      ({ sanitizeArg } = require('../../out/utils/shell'));
+      ({ sanitizeArg } = require('../../utils/shell'));
     } catch {
       // If not compiled yet, skip
       sanitizeArg = (s: string) => s.replace(/[^a-zA-Z0-9\-_./:@=]/g, '');
@@ -85,7 +85,7 @@ describe('validatePath', () => {
   before(() => {
     try {
       // eslint-disable-next-line @typescript-eslint/no-var-requires
-      ({ validatePath } = require('../../out/utils/shell'));
+      ({ validatePath } = require('../../utils/shell'));
     } catch {
       validatePath = (filePath: string, workspacePath: string) => {
         const resolved = path.resolve(filePath);
@@ -118,6 +118,7 @@ describe('validatePath', () => {
 // ============================================================
 
 describe('WorkflowParser (YAML parsing)', () => {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
   const yaml = require('js-yaml');
 
   it('should parse a valid workflow', () => {
@@ -319,7 +320,8 @@ describe('Logger', () => {
 // ============================================================
 
 describe('package.json', () => {
-  const pkg = require('../../package.json');
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const pkg = require('../../../package.json');
 
   it('should have valid name', () => {
     assert.ok(pkg.name, 'name should exist');

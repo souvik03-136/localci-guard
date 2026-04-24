@@ -8,11 +8,14 @@
 
 'use strict';
 
-const Mocha = require('mocha');
-const path = require('path');
-const fs = require('fs');
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const MochaRunner = require('mocha');
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const pathUtil = require('path');
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const fsUtil = require('fs');
 
-const mocha = new Mocha({
+const mochaInstance = new MochaRunner({
   ui: 'bdd',
   color: true,
   timeout: 15000,
@@ -20,17 +23,17 @@ const mocha = new Mocha({
 });
 
 // Discover test files
-const testDir = path.join(__dirname, 'suite');
+const testDir = pathUtil.join(__dirname, 'suite');
 
-if (!fs.existsSync(testDir)) {
+if (!fsUtil.existsSync(testDir)) {
   console.error('❌ Test directory not found:', testDir);
   console.error('Run "npm run compile" first.');
   process.exit(1);
 }
 
-const files = fs.readdirSync(testDir)
-  .filter(f => f.endsWith('.test.js'))
-  .map(f => path.join(testDir, f));
+const files = fsUtil.readdirSync(testDir)
+  .filter((f: string) => f.endsWith('.test.js'))
+  .map((f: string) => pathUtil.join(testDir, f));
 
 if (files.length === 0) {
   console.error('❌ No test files found in', testDir);
@@ -41,10 +44,10 @@ console.log(`\n📋 LocalCI Guard — Unit Tests`);
 console.log(`   Found ${files.length} test file(s)\n`);
 
 for (const file of files) {
-  mocha.addFile(file);
+  mochaInstance.addFile(file);
 }
 
-mocha.run(failures => {
+mochaInstance.run((failures: number) => {
   if (failures > 0) {
     console.error(`\n❌ ${failures} test(s) failed`);
     process.exit(1);

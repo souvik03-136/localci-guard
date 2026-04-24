@@ -10,7 +10,7 @@
 
 **Please do not open a public GitHub issue for security vulnerabilities.**
 
-Email: **security@your-org.example.com**
+Instead, please report them via [GitHub Security Advisories](https://github.com/souvik03-136/localci-guard/security/advisories/new).
 
 Include:
 - Description of the vulnerability

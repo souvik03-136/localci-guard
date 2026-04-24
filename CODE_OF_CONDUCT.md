@@ -20,7 +20,7 @@ We pledge to make participation in our community a harassment-free experience fo
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to **conduct@your-org.example.com**. All complaints will be reviewed and investigated promptly and fairly.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported via a [GitHub Issue](https://github.com/souvik03-136/localci-guard/issues). All complaints will be reviewed and investigated promptly and fairly.
 
 ## Attribution
 

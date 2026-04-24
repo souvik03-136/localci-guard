@@ -1,6 +1,5 @@
 import * as vscode from 'vscode';
 import * as cp from 'child_process';
-import * as path from 'path';
 import { sanitizeArg, spawnProcess } from '../utils/shell';
 import { logger } from '../utils/logger';
 
@@ -49,7 +48,6 @@ export class ActRunner {
    */
   private buildArgs(options: RunOptions): string[] {
     const config = vscode.workspace.getConfiguration('localci');
-    const actPath = config.get<string>('actPath', 'act');
     const defaultEvent = config.get<string>('defaultEvent', 'push');
     const verbose = options.verbose ?? config.get<boolean>('verbose', false);
 

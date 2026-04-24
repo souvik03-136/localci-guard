@@ -8,7 +8,7 @@ SHELL := /bin/bash
 
 # Config
 IMAGE_NAME     := localci-guard
-REGISTRY       := ghcr.io/your-org
+REGISTRY       := ghcr.io/souvik03-136
 VERSION        := $(shell node -p "require('./package.json').version" 2>/dev/null || echo "0.0.0")
 VSIX_NAME      := localci-guard-$(VERSION).vsix
 DIST_DIR       := dist

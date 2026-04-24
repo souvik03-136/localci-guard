@@ -1,11 +1,10 @@
 # 🛡️ LocalCI Guard
 
-> Run GitHub Actions CI/CD checks locally **before** pushing to GitHub — built right into VS Code.
+> Run GitHub Actions CI/CD checks locally **before** pushing to GitHub — a VS Code extension powered by [`act`](https://github.com/nektos/act).
 
-[![CI](https://github.com/your-org/localci-guard/actions/workflows/release.yml/badge.svg)](https://github.com/your-org/localci-guard/actions/workflows/release.yml)
+[![CI](https://github.com/souvik03-136/localci-guard/actions/workflows/release.yml/badge.svg)](https://github.com/souvik03-136/localci-guard/actions/workflows/release.yml)
 [![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/localci-guard.localci-guard?label=marketplace)](https://marketplace.visualstudio.com/items?itemName=localci-guard.localci-guard)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Docker](https://img.shields.io/badge/docker-ready-blue?logo=docker)](Dockerfile)
 
 ---
 
@@ -22,7 +21,6 @@
 | 🐳 | **Docker & act Check** | Validates dependencies, shows guided install instructions |
 | ❌ | **Error Highlighting** | Inline YAML diagnostics in the editor |
 | 🌐 | **Multi-Language** | Go, Python, Node.js, and generic project support |
-| 🐋 | **Dockerised Build** | Full multi-stage Docker build pipeline, no local Node.js needed |
 
 ---
 
@@ -30,7 +28,7 @@
 
 ### Docker
 
-`act` requires Docker to spin up containers.
+`act` requires Docker to spin up containers that simulate GitHub Actions runners.
 
 | Platform | Command |
 |----------|---------|
@@ -50,36 +48,33 @@
 
 ## 🚀 Quick Start
 
-### Install from VSIX
+### Install from Marketplace
+
+Search for **LocalCI Guard** in the VS Code Extensions panel, or:
+
+```bash
+code --install-extension localci-guard.localci-guard
+```
+
+### Install from Source
 
 ```bash
 # 1 — Clone
-git clone https://github.com/souvok03-136/localci-guard
+git clone https://github.com/souvik03-136/localci-guard.git
 cd localci-guard
 
-# 2 — Build (requires Node.js 20+)
+# 2 — Install dependencies & compile
 npm install && npm run compile
 
 # 3 — Package
 npm run package
-# → localci-guard-1.0.0.vsix
+# → dist/localci-guard-1.0.0.vsix
 
 # 4 — Install in VS Code
-code --install-extension localci-guard-1.0.0.vsix
+code --install-extension dist/localci-guard-1.0.0.vsix
 ```
 
-### Build with Docker (no Node.js required)
-
-```bash
-# Build and extract .vsix in one command
-make docker-package
-# → dist/localci-guard.vsix
-
-# Or with docker compose directly
-docker compose run --rm package
-```
-
-### Development mode
+### Development Mode
 
 ```bash
 npm install
@@ -96,33 +91,52 @@ Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`):
 |---------|-------------|
 | `LocalCI Guard: Run Local CI` | Run CI with the default event |
 | `LocalCI Guard: Run Workflow` | Pick a workflow and run it |
+| `LocalCI Guard: Run Job` | Run a specific job from the sidebar |
 | `LocalCI Guard: Install Git Hooks` | Install pre-push and pre-commit hooks |
 | `LocalCI Guard: Open CI Logs` | Show the output panel |
-| `LocalCI Guard: Check Dependencies` | Verify Docker and act |
+| `LocalCI Guard: Check Dependencies` | Verify Docker and act are installed |
 | `LocalCI Guard: Stop Running CI` | Cancel active run |
-| `LocalCI Guard: Refresh Workflows` | Reload the sidebar |
+| `LocalCI Guard: Refresh Workflows` | Reload the sidebar tree |
 
 ---
 
 ## ⚙️ Configuration
 
+Add these to your `.vscode/settings.json` or VS Code global settings:
+
 ```jsonc
-// .vscode/settings.json or global settings.json
 {
+  // Automatically run CI checks when workflow files are saved
   "localci.autoRunOnSave": false,
+
+  // Run CI checks before git push (requires git hooks)
   "localci.runOnPush": true,
+
+  // Enable pre-commit quality checks
   "localci.enablePreCommit": true,
-  "localci.defaultEvent": "push",
+
+  // Default GitHub Actions event to simulate
+  "localci.defaultEvent": "push",   // "push" | "pull_request" | "workflow_dispatch"
+
+  // Path to the 'act' binary (default: "act")
   "localci.actPath": "act",
+
+  // Path to the Docker binary (default: "docker")
   "localci.dockerPath": "docker",
+
+  // Timeout in seconds for CI runs
   "localci.timeout": 300,
+
+  // Enable verbose logging
   "localci.verbose": false
 }
 ```
 
 ---
 
-## 🌐 Multi-Language Support
+## 🌐 Multi-Language Hook Support
+
+The pre-commit hook auto-detects your project language and runs appropriate checks:
 
 | Language | Detected By | Lint | Tests |
 |----------|-------------|------|-------|
@@ -133,43 +147,11 @@ Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`):
 
 ---
 
-## 🐳 Docker
-
-### Build targets
-
-| Target | Purpose |
-|--------|---------|
-| `base` | Alpine + system deps |
-| `deps` | npm ci layer |
-| `builder` | TypeScript compiled |
-| `tester` | Tests run |
-| `packager` | .vsix built |
-| `artifact` | Minimal image with just the .vsix |
-
-```bash
-# Build the artifact image
-docker build --target artifact -t localci-guard-artifact .
-
-# Extract the .vsix from the image
-./scripts/docker-extract.sh dist/
-```
-
-### docker compose services
-
-```bash
-docker compose run --rm lint      # ESLint
-docker compose run --rm test      # unit tests
-docker compose run --rm package   # build .vsix → dist/
-docker compose run --rm release   # full pipeline
-```
-
----
-
 ## 🏗️ Architecture
 
 ```
 src/
-├── extension.ts             entry point, wires everything
+├── extension.ts             entry point — wires all services together
 ├── commands/
 │   ├── runCI.ts             Run CI / workflow / job commands
 │   └── installHooks.ts      git hook install/uninstall
@@ -199,7 +181,7 @@ src/
 
 ---
 
-## 📦 Publishing a GitHub Release
+## 📦 Publishing a Release
 
 ### 1. Add GitHub repository secrets
 
@@ -233,42 +215,13 @@ git push tag
     │
     ▼
 GitHub Actions: release.yml
-    ├── lint
+    ├── lint & type-check
     ├── build (TypeScript compile)
     ├── test (unit tests)
     ├── docker (build + push image to GHCR)
     ├── package (build .vsix)
     ├── release (create GitHub Release, attach .vsix)
     └── publish-marketplace (VS Code Marketplace + Open VSX)
-```
-
----
-
-## 🛠️ Makefile Reference
-
-```bash
-make help           # list all targets
-make install        # npm ci
-make build          # compile TypeScript
-make lint           # run ESLint
-make test           # run unit tests
-make package        # build .vsix locally → dist/
-make release        # lint + test + package (local)
-make publish        # publish to marketplace (needs VSCE_PAT)
-
-make docker-build   # build Docker image
-make docker-lint    # lint in Docker
-make docker-test    # tests in Docker
-make docker-package # build .vsix in Docker → dist/
-make docker-release # full pipeline in Docker
-
-make bump-patch     # 1.0.0 → 1.0.1
-make bump-minor     # 1.0.0 → 1.1.0
-make bump-major     # 1.0.0 → 2.0.0
-
-make check-deps     # verify node/npm/docker/act/git
-make clean          # remove out/ and dist/
-make clean-all      # remove everything including node_modules
 ```
 
 ---

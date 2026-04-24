@@ -9,3 +9,12 @@ src/**
 node_modules/**
 tsconfig.json
 vsc-extension-quickstart.md
+Dockerfile
+docker-compose.yml
+Makefile
+.dockerignore
+.github/**
+scripts/**
+coverage/**
+*.vsix
+.git/**

@@ -27,13 +27,9 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Auto-run CI on workflow file save (`localci.autoRunOnSave`)
 - Backup of existing git hooks before overwriting
 - Shell argument sanitisation to prevent injection
-- Dockerised build pipeline (multi-stage `Dockerfile`)
-- `docker-compose.yml` for build / lint / test / package / release services
-- GitHub Actions release workflow: lint → build → test → Docker push → VSIX package → GitHub Release → Marketplace publish
+- GitHub Actions CI/CD workflow: lint → build → test → VSIX package → GitHub Release → Marketplace publish
 - Dependabot config for automated dependency updates
 - Full unit test suite (no VS Code required)
-- `Makefile` with targets for all dev and CI tasks
-- `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`
 
-[Unreleased]: https://github.com/your-org/localci-guard/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/your-org/localci-guard/releases/tag/v1.0.0
+[Unreleased]: https://github.com/souvik03-136/localci-guard/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/souvik03-136/localci-guard/releases/tag/v1.0.0

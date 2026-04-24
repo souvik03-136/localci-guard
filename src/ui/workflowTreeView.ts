@@ -1,5 +1,4 @@
 import * as vscode from 'vscode';
-import * as path from 'path';
 import { WorkflowFile, ParsedWorkflow } from '../services/workflowParser';
 
 type TreeItemContextValue = 'workflow' | 'job' | 'step' | 'event' | 'info';
@@ -11,11 +10,9 @@ export class WorkflowTreeItem extends vscode.TreeItem {
     public readonly contextValue: TreeItemContextValue,
     public readonly workflowFile?: WorkflowFile,
     public readonly jobId?: string,
-    public readonly command?: vscode.Command
   ) {
     super(label, collapsibleState);
 
-    this.contextValue = contextValue;
     this.iconPath = this.getIcon();
     this.tooltip = this.getTooltip();
   }

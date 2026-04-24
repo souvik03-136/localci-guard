@@ -188,4 +188,4 @@ The `release.yml` workflow will then:
 
 ## Questions?
 
-Open a [Discussion](https://github.com/your-org/localci-guard/discussions) or file an [Issue](https://github.com/your-org/localci-guard/issues).
+Open a [Discussion](https://github.com/souvik03-136/localci-guard/discussions) or file an [Issue](https://github.com/souvik03-136/localci-guard/issues).

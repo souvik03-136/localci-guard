@@ -10,7 +10,7 @@ FROM node:${NODE_VERSION} AS base
 LABEL maintainer="LocalCI Guard <localci-guard@example.com>"
 LABEL org.opencontainers.image.title="LocalCI Guard Builder"
 LABEL org.opencontainers.image.description="Build environment for the LocalCI Guard VS Code extension"
-LABEL org.opencontainers.image.source="https://github.com/your-org/localci-guard"
+LABEL org.opencontainers.image.source="https://github.com/souvik03-136/localci-guard"
 
 # Install system deps needed for vsce and native modules
 RUN apk add --no-cache \

@@ -4,6 +4,10 @@
   "description": "Run GitHub Actions CI/CD checks locally before pushing to GitHub",
   "version": "1.0.0",
   "publisher": "localci-guard",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/souvik03-136/localci-guard.git"
+  },
   "icon": "media/icon.png",
   "engines": {
     "vscode": "^1.85.0"

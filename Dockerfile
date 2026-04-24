@@ -56,8 +56,11 @@ RUN npm install -g @vscode/vsce --ignore-scripts
 COPY README.md LICENSE* CHANGELOG.md* ./
 COPY .vscodeignore ./
 
-# Package into .vsix
-RUN vsce package --no-dependencies --out localci-guard.vsix
+# Package into .vsix (no .git dir in Docker, so provide repo URLs explicitly)
+RUN vsce package --no-dependencies \
+    --baseContentUrl https://github.com/souvik03-136/localci-guard/blob/main \
+    --baseImagesUrl https://raw.githubusercontent.com/souvik03-136/localci-guard/main \
+    --out localci-guard.vsix
 
 # Verify the package was created
 RUN ls -lah localci-guard.vsix && vsce ls --no-dependencies 2>/dev/null | head -30

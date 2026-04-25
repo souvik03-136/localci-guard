@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  NODE_VERSION: '20'
+  NODE_VERSION: '22'
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
 
@@ -112,7 +112,7 @@ jobs:
           CI: true
 
   # ============================================================
-  # Job 4 — Docker Build & Push (GHCR)
+  # Job 4 — Docker Build & Push (GHCR) — amd64 only
   # ============================================================
   docker:
     name: Docker Build & Push
@@ -151,7 +151,7 @@ jobs:
             type=raw,value=latest,enable={{is_default_branch}}
 
       - name: Build and push Docker image
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v6
         with:
           context: .
           target: artifact
@@ -160,7 +160,7 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
-          platforms: linux/amd64,linux/arm64
+        timeout-minutes: 30
 
   # ============================================================
   # Job 5 — Package .vsix
@@ -265,7 +265,7 @@ jobs:
           cat /tmp/release-notes.md
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v2
         with:
           name: "LocalCI Guard v${{ needs.package.outputs.version }}"
           body_path: /tmp/release-notes.md

@@ -2,7 +2,7 @@
   "name": "localci-guard",
   "displayName": "LocalCI Guard",
   "description": "Run GitHub Actions CI/CD checks locally before pushing to GitHub",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "publisher": "localci-guard",
   "repository": {
     "type": "git",
@@ -147,7 +147,11 @@
         "localci.defaultEvent": {
           "type": "string",
           "default": "push",
-          "enum": ["push", "pull_request", "workflow_dispatch"],
+          "enum": [
+            "push",
+            "pull_request",
+            "workflow_dispatch"
+          ],
           "description": "Default GitHub Actions event to simulate"
         },
         "localci.actPath": {
@@ -175,7 +179,10 @@
     "languages": [
       {
         "id": "yaml",
-        "extensions": [".yml", ".yaml"]
+        "extensions": [
+          ".yml",
+          ".yaml"
+        ]
       }
     ]
   },

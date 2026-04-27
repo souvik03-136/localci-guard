@@ -74,7 +74,7 @@ jobs:
         run: npm run compile
 
       - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: compiled-extension
           path: out/
@@ -219,7 +219,7 @@ jobs:
           unzip -l "$VSIX" | tail -5
 
       - name: Upload VSIX artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: vsix-package
           path: dist/*.vsix
